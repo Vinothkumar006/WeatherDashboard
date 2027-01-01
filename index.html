@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atmosphere | Weather Intelligence</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="#overview" class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="cloud-sun"></i>
+            </div>
+
+            <div>
+                <h2>Atmosphere</h2>
+                <span>WEATHER INTELLIGENCE</span>
+            </div>
+
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="#conditions" class="nav-item">
+                <i data-lucide="activity"></i>
+                Conditions
+            </a>
+
+            <a href="#hourly" class="nav-item">
+                <i data-lucide="clock"></i>
+                Hourly Forecast
+            </a>
+
+            <a href="#forecast" class="nav-item">
+                <i data-lucide="calendar-days"></i>
+                5-Day Forecast
+            </a>
+
+            <a href="#sun" class="nav-item">
+                <i data-lucide="sunrise"></i>
+                Sun & Time
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">EXPLORE CITIES</p>
+
+        <div class="quick-cities">
+
+            <button class="city-link" data-city="Chennai">
+                <span class="city-dot"></span> Chennai
+            </button>
+
+            <button class="city-link" data-city="London">
+                <span class="city-dot"></span> London
+            </button>
+
+            <button class="city-link" data-city="Tokyo">
+                <span class="city-dot"></span> Tokyo
+            </button>
+
+            <button class="city-link" data-city="New York">
+                <span class="city-dot"></span> New York
+            </button>
+
+            <button class="city-link" data-city="Dubai">
+                <span class="city-dot"></span> Dubai
+            </button>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="premium-card">
+
+                <i data-lucide="sparkles"></i>
+
+                <h3>Atmospheric Insights</h3>
+
+                <p>
+                    Explore live weather, atmospheric metrics and
+                    forecast information from around the world.
+                </p>
+
+            </div>
+
+            <div class="sidebar-footer">
+
+                <span class="status-dot"></span>
+
+                Weather service
+
+                <span id="serviceStatus">Ready</span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar" id="overview">
+
+            <div>
+
+                <p class="eyebrow">
+                    WEATHER INTELLIGENCE PLATFORM
+                </p>
+
+                <h1>
+                    Explore the atmosphere <span>✦</span>
+                </h1>
+
+                <p class="top-subtitle">
+                    A smarter view of the world around you.
+                </p>
+
+            </div>
+
+            <div class="top-actions">
+
+                <button class="location-button" id="locationBtn">
+
+                    <i data-lucide="locate-fixed"></i>
+
+                    My Location
+
+                </button>
+
+                <button class="unit-toggle" id="unitToggle">
+
+                    <span id="unitC" class="unit-active">°C</span>
+
+                    <span class="unit-divider">/</span>
+
+                    <span id="unitF">°F</span>
+
+                </button>
+
+                <button class="refresh-button"
+                    id="refreshBtn"
+                    title="Refresh weather">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH SECTION -->
+
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search a city... Chennai, London, Tokyo"
+                    autocomplete="off"
+                >
+
+                <button id="searchBtn">
+
+                    Explore Weather
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </button>
+
+            </div>
+
+            <p class="search-hint">
+
+                <i data-lucide="zap"></i>
+
+                Discover real-time atmospheric conditions worldwide
+
+            </p>
+
+        </section>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            id="message"
+            class="message"
+            role="status"
+            aria-live="polite">
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>Analyzing atmospheric conditions...</p>
+
+        </div>
+
+
+        <!-- WEATHER DASHBOARD -->
+
+        <div id="weatherDashboard">
+
+
+            <!-- CURRENT WEATHER -->
+
+            <section class="hero-weather sunny" id="heroWeather">
+
+                <div class="hero-decoration"></div>
+
+                <div class="hero-top">
+
+                    <div>
+
+                        <p class="hero-label">
+                            CURRENT WEATHER
+                        </p>
+
+                        <h2 id="cityName">Chennai, IN</h2>
+
+                        <p id="currentDate">
+                            Loading local date...
+                        </p>
+
+                    </div>
+
+                    <div class="live-badge">
+
+                        <span class="status-dot"></span>
+
+                        LIVE CONDITIONS
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-weather-main">
+
+                    <div class="temperature-section">
+
+                        <h1 id="temperature">
+                            --<span>°C</span>
+                        </h1>
+
+                        <p id="description">
+                            Loading weather...
+                        </p>
+
+                        <p class="feels-like">
+
+                            Feels like
+
+                            <strong id="feelsLike">--°C</strong>
+
+                        </p>
+
+                        <div class="weather-tags">
+
+                            <span>
+
+                                <i data-lucide="map-pin"></i>
+
+                                <span id="countryName">India</span>
+
+                            </span>
+
+                            <span>
+
+                                <i data-lucide="cloud"></i>
+
+                                <span id="cloudiness">--% clouds</span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-visual">
+
+                        <img
+                            id="weatherIcon"
+                            src="https://openweathermap.org/img/wn/01d@4x.png"
+                            alt="Weather icon"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUNRISE AND SUNSET -->
+
+                <div class="hero-bottom" id="sun">
+
+                    <div class="sun-item">
+
+                        <i data-lucide="sunrise"></i>
+
+                        <span>Sunrise</span>
+
+                        <strong id="sunrise">--:--</strong>
+
+                    </div>
+
+                    <div class="sun-item">
+
+                        <i data-lucide="sunset"></i>
+
+                        <span>Sunset</span>
+
+                        <strong id="sunset">--:--</strong>
+
+                    </div>
+
+                    <div class="sun-item">
+
+                        <i data-lucide="clock"></i>
+
+                        <span>Local Time</span>
+
+                        <strong id="localTime">--:--</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER CONDITIONS -->
+
+            <section id="conditions" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ATMOSPHERIC DATA
+                        </p>
+
+                        <h2>Weather Conditions</h2>
+
+                    </div>
+
+                    <span class="live-label">
+
+                        <span class="status-dot"></span>
+
+                        Live Metrics
+
+                    </span>
+
+                </div>
+
+
+                <div class="metrics-grid">
+
+
+                    <!-- HUMIDITY -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-header">
+
+                            <span>Humidity</span>
+
+                            <div class="metric-icon purple">
+
+                                <i data-lucide="droplets"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="humidity">--%</h2>
+
+                        <p>Atmospheric moisture</p>
+
+                        <div class="progress-track">
+
+                            <div
+                                class="progress-fill purple-fill"
+                                id="humidityBar">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WIND -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-header">
+
+                            <span>Wind Speed</span>
+
+                            <div class="metric-icon mint">
+
+                                <i data-lucide="wind"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="wind">
+                            -- <small>m/s</small>
+                        </h2>
+
+                        <p id="windDirection">
+                            Air movement
+                        </p>
+
+                        <div class="metric-footer">
+
+                            <span class="metric-indicator"></span>
+
+                            Current wind
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VISIBILITY -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-header">
+
+                            <span>Visibility</span>
+
+                            <div class="metric-icon coral">
+
+                                <i data-lucide="eye"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="visibility">
+                            -- <small>km</small>
+                        </h2>
+
+                        <p>Atmospheric clarity</p>
+
+                        <div class="metric-footer">
+
+                            <span class="metric-indicator"></span>
+
+                            Visibility range
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRESSURE -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-header">
+
+                            <span>Pressure</span>
+
+                            <div class="metric-icon gold">
+
+                                <i data-lucide="gauge"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="pressure">
+                            -- <small>hPa</small>
+                        </h2>
+
+                        <p>Atmospheric pressure</p>
+
+                        <div class="metric-footer">
+
+                            <span class="metric-indicator"></span>
+
+                            Sea-level pressure
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOURLY FORECAST -->
+
+            <section id="hourly" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            UPCOMING CONDITIONS
+                        </p>
+
+                        <h2>Hourly Forecast</h2>
+
+                    </div>
+
+                    <span class="section-caption">
+                        Next 24 hours
+                    </span>
+
+                </div>
+
+                <div
+                    class="hourly-grid"
+                    id="hourlyForecast">
+                </div>
+
+            </section>
+
+
+            <!-- FIVE DAY FORECAST -->
+
+            <section id="forecast" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            PLAN AHEAD
+                        </p>
+
+                        <h2>5-Day Forecast</h2>
+
+                    </div>
+
+                    <span class="section-caption">
+                        Upcoming weather
+                    </span>
+
+                </div>
+
+                <div
+                    class="daily-forecast"
+                    id="dailyForecast">
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER SUMMARY -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            WEATHER INSIGHTS
+                        </p>
+
+                        <h2>Atmospheric Summary</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i data-lucide="sparkles"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="summaryTitle">
+                            Weather Overview
+                        </h3>
+
+                        <p id="weatherSummary">
+                            Search for a city to view its atmospheric summary.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="main-footer">
+
+                <div class="footer-brand">
+
+                    <i data-lucide="cloud-sun"></i>
+
+                    <strong>Atmosphere</strong>
+
+                </div>
+
+                <p>
+                    Weather intelligence powered by OpenWeatherMap.
+                </p>
+
+                <button id="backTopBtn">
+
+                    Back to top
+
+                    <i data-lucide="arrow-up"></i>
+
+                </button>
+
+            </footer>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
